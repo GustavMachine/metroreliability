@@ -1,0 +1,16 @@
+# P03 v1.0 retrospective evaluation protocol
+
+This protocol is frozen before running the alternative experiment. The four MetroPT-3 events were already examined in v0.16.0 and are reused as historical test episodes. Independent confirmation would require a new, previously unseen series.
+
+## Fixed design
+
+- Training uses February 2020, calibration uses March, and evaluation uses April onward. Split on raw source timestamps before aggregating or smoothing. Use the source clock without a timezone assumption. The February and March partitions precede all four labels and all 24-hour lead windows.
+- Use fixed nonoverlapping five-minute bins on the source clock. Emit each statistic at the right bin edge. Weight by observed interval duration, accepting only consecutive observations in the same curated segment and bin. Discard bins below 240 observed seconds. Restart smoothing and persistence after missing or invalid bins and at each split.
+- Use high loaded duty (current at least 5.5 A and COMP=0), high reservoir pressure deficit below the documented 8.2 bar APU load-demand reference, and positive pneumatic-panel-to-reservoir pressure difference. The latter two are proxies because the downstream sensors and APU control pressure measure different points. Demand, compressor capacity, and restriction can produce overlapping signatures.
+- The first detector is the maximum of three directional deviations standardized using February medians and scaled median absolute deviations. If a February MAD is zero, use its sample standard deviation. A constant feature is ineligible and is recorded.
+- The second detector applies EWMA independently to those directional deviations (alpha 0.25), then takes their maximum. Require four valid consecutive bins from every reset. The comparison tests whether evidence accumulated across more than one operating cycle captures sustained shifts missed by pointwise scoring.
+- Both detectors use the empirical 99.5th percentile of eligible March scores, with no threshold search, and require two consecutive five-minute scores at or above the calibration threshold. Evaluate every method through the full held-out period and publish all results.
+- Report pre-start activation and lead time at 1, 6, and 24 hours before each source start, alongside eligible-bin coverage, first alert during the reported interval, and unmatched activations per observed 24 hours outside report and 24-hour lead windows. Activations during a reported interval count as contemporaneous only. The descriptive comparison uses at least one pre-start episode hit and at most one unmatched activation per observed day as a joint minimum benchmark, with no operational model selection.
+- Separately diagnose the previous methods using their frozen ratios and original six-hour lead windows. Measure valid score availability, threshold crossings, the longest uninterrupted crossing, and physical pressure in those windows. This analysis does not change the alternative protocol.
+
+Sources: [UCI MetroPT-3 instrumentation and events](https://archive.ics.uci.edu/dataset/791/metropt%2B3%2Bdataset) and [NIST/SEMATECH EWMA for small shifts](https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc2211.htm).
