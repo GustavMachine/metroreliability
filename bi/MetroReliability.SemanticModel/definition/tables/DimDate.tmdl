@@ -1,0 +1,62 @@
+table DimDate
+	lineageTag: d2e76d93-3c82-4dc2-b023-8b657cae1997
+
+	measure Samples = SUM(FactHour[samples])
+		formatString: #,0
+		lineageTag: 130168b3-0d82-44fe-bd57-6c3acaee471e
+
+	measure 'Observed Hours' = DIVIDE(SUM(FactHour[observed_seconds]),3600)
+		formatString: #,0.00
+		lineageTag: b367f68b-43f2-49d1-87f0-abb5b926e4f8
+
+	measure 'Mean Reservoir Pressure' = DIVIDE(SUM(FactHour[pressure_sum]),[Samples])
+		formatString: #,0.00
+		lineageTag: c74132c5-f998-40f7-b183-08e1e26a5448
+
+	measure 'Minimum Reservoir Pressure' = MIN(FactHour[pressure_min])
+		formatString: #,0.00
+		lineageTag: d1b1a91d-c410-4ec1-9a24-b82f638e8960
+
+	measure 'Mean Motor Current' = DIVIDE(SUM(FactHour[current_sum]),[Samples])
+		formatString: #,0.00
+		lineageTag: 6692934a-d8fd-41e0-9960-86eceaee74fb
+
+	measure 'Mean Oil Temperature' = DIVIDE(SUM(FactHour[oil_sum]),[Samples])
+		formatString: #,0.00
+		lineageTag: 8cd4314c-77b2-4ddd-8171-5bcc4b808016
+
+	measure 'Complete Cycles' = COUNTROWS(FactCycle)
+		formatString: #,0
+		lineageTag: aab4f439-b2c4-46e3-be20-ef21ddaa2f43
+
+	measure 'Mean Cycle Seconds' = AVERAGE(FactCycle[cycle_seconds])
+		formatString: #,0.00
+		lineageTag: 2d64cba5-2678-4a71-939e-5f540e640c24
+
+	measure 'Cycle Loaded Fraction' = DIVIDE(SUM(FactCycle[loaded_seconds]),SUM(FactCycle[cycle_seconds]))
+		formatString: 0.0%
+		lineageTag: e3a45e0b-b890-4913-82f6-6d5825e6157a
+
+	measure 'Alert Activations' = COUNTROWS(FactAlert)
+		formatString: #,0
+		lineageTag: 44e925e2-c2c5-4450-8fe3-a73f2d4a7f18
+
+	measure 'Detected Episodes' = CALCULATE(COUNTROWS(FactEpisode),FactEpisode[status]="detected")
+		formatString: #,0
+		lineageTag: e4fa63f4-b428-455e-8f23-7c250920e922
+
+	column date_key
+		dataType: dateTime
+		lineageTag: 9b02fe47-469c-4fcc-944e-ddfad8eb6e7a
+		sourceColumn: date_key
+
+	partition DimDate = m
+		mode: import
+		source = ```
+				let
+				 Source = Csv.Document(File.Contents(ExportFolder & "/dim_date.csv"),[Delimiter=",",Encoding=65001]),
+				 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				 Typed = Table.TransformColumnTypes(Headers,{{"date_key",type date}},"en-US")
+				in Typed
+
+				```

@@ -1,0 +1,3 @@
+/// Path to the generated MetroReliability BI exports
+expression ExportFolder = "C:\MetroReliability\data\integration\bi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 65262340-664e-4293-b10e-ab726c904606

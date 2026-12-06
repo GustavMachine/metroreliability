@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart TD
- A[UCI MetroPT-3 archive] --> B[Acquisition and SHA-256]
+ A[Local UCI MetroPT-3 export] --> B[Source SHA-256]
  B --> C[Audit and human review]
  C --> D[ETL and SQLite]
  D --> E[State and cycle analysis]
@@ -14,7 +14,8 @@ flowchart TD
  H --> J
  I --> K[Historical web console]
  D --> K
- J --> L[Excel and Power BI]
+ D --> M[Chronological directional and EWMA comparison]
+ J --> L[Excel and native Power BI project]
 ```
 
 | Skill | Inspectable evidence |
@@ -26,4 +27,4 @@ flowchart TD
 | Business intelligence | `bi/`, `docs/F06.md` |
 | Software quality | `tests/`, `.github/workflows/` |
 
-The architecture is implemented in candidate form. Original-data execution and browser acceptance are not yet demonstrated.
+The historical implementation was verified on MetroPT-3. See the [v1.0.0 validation report](../reports/validation-v1.0.0.md) for event-level results and the scope of the replay and native Power BI project.

@@ -1,0 +1,38 @@
+table FactEpisode
+	lineageTag: 4ad2d6f1-14f8-4109-a093-600da5c4fbe8
+
+	column id
+		dataType: string
+		lineageTag: 3342f094-49de-45a9-a746-61062c0081ee
+		sourceColumn: id
+
+	column first_alert_s
+		dataType: double
+		lineageTag: ef98ac87-637c-459f-8793-bc23b1ae03e2
+		sourceColumn: first_alert_s
+
+	column lead_s
+		dataType: double
+		lineageTag: fe91902d-c74b-468f-84d4-21c754d7f676
+		sourceColumn: lead_s
+
+	column coverage_fraction
+		dataType: double
+		lineageTag: c6d4c279-cd14-4d87-8977-9ea3580987ae
+		sourceColumn: coverage_fraction
+
+	column status
+		dataType: string
+		lineageTag: 4946ba11-e278-4a47-a841-c0dfcc97f92f
+		sourceColumn: status
+
+	partition FactEpisode = m
+		mode: import
+		source = ```
+				let
+				 Source = Csv.Document(File.Contents(ExportFolder & "/fact_episode.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				 Typed = Table.TransformColumnTypes(Headers,{{"id",type text},{"first_alert_s",type number},{"lead_s",type number},{"coverage_fraction",type number},{"status",type text}},"en-US")
+				in Typed
+
+				```

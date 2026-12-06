@@ -42,12 +42,17 @@ test_duplicate (test_prepare.TestPrepare.test_duplicate) ... ok
 test_explicit_gap_limit_accepts_jitter (test_prepare.TestPrepare.test_explicit_gap_limit_accepts_jitter) ... ok
 test_gap (test_prepare.TestPrepare.test_gap) ... ok
 test_quarantine (test_prepare.TestPrepare.test_quarantine) ... ok
+test_pbip_resources_match_desktop_verified_artifact (test_release_assets.ReleaseAssetsTests.test_pbip_resources_match_desktop_verified_artifact) ... ok
+test_public_replay_matches_embedded_integrity_and_reference_window (test_release_assets.ReleaseAssetsTests.test_public_replay_matches_embedded_integrity_and_reference_window) ... ok
+test_activation_at_reported_start_is_not_a_prediction (test_retrospective.RetrospectiveTests.test_activation_at_reported_start_is_not_a_prediction) ... ok
+test_blocks_respect_gap_and_bin_boundaries (test_retrospective.RetrospectiveTests.test_blocks_respect_gap_and_bin_boundaries) ... ok
+test_ewma_restarts_after_gap_and_is_causal (test_retrospective.RetrospectiveTests.test_ewma_restarts_after_gap_and_is_causal) ... ok
 test_cost_unknown (test_validation.ValidationTests.test_cost_unknown) ... ok
 test_missing (test_validation.ValidationTests.test_missing) ... ok
 test_overlap (test_validation.ValidationTests.test_overlap) ... ok
 test_split (test_validation.ValidationTests.test_split) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 0.511s
+Ran 53 tests in 0.672s
 
 OK

@@ -1,0 +1,349 @@
+{
+  "source_sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24",
+  "protocol_sha256": "c8a84b97855c3ff58aefebd24afc606e1f8406db008d38590253b1b54f97975d",
+  "training_eligible_bins": 7074,
+  "feature_reference": {
+    "median": {
+      "loaded_duty": 0.0,
+      "pressure_deficit": 0.0,
+      "pressure_gradient": 0.0
+    },
+    "scale": {
+      "loaded_duty": 0.12065767595525323,
+      "pressure_deficit": 0.015220874352382025,
+      "pressure_gradient": 0.00037809999196685047
+    }
+  },
+  "methods": {
+    "directional_max": {
+      "threshold": 14.97918951770587,
+      "activations": 39,
+      "eligible_bins": 35605,
+      "total_clock_bins": 44112,
+      "unmatched_activations": 25,
+      "outside_observed_hours": 2709.1316666666667,
+      "unmatched_per_observed_day": 0.22147317806012873,
+      "episodes": [
+        {
+          "id": "E01",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 238,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 0,
+          "first_during_alert": null
+        },
+        {
+          "id": "E02",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 244,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 0,
+          "first_during_alert": null
+        },
+        {
+          "id": "E03",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 288,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 12,
+          "first_during_alert": "2020-06-05T11:05:00"
+        },
+        {
+          "id": "E04",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 203,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 2,
+          "first_during_alert": "2020-07-15T17:00:00"
+        }
+      ],
+      "calibration_eligible_bins": 7585
+    },
+    "directional_ewma": {
+      "threshold": 39.53991347760988,
+      "activations": 35,
+      "eligible_bins": 34961,
+      "total_clock_bins": 44112,
+      "unmatched_activations": 33,
+      "outside_observed_hours": 2659.6383333333333,
+      "unmatched_per_observed_day": 0.2977848491931547,
+      "episodes": [
+        {
+          "id": "E01",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 235,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 0,
+          "first_during_alert": null
+        },
+        {
+          "id": "E02",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 237,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 0,
+          "first_during_alert": null
+        },
+        {
+          "id": "E03",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 288,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 1,
+          "first_during_alert": "2020-06-06T20:10:00"
+        },
+        {
+          "id": "E04",
+          "lead_hours": {
+            "1": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 12,
+              "expected_bins": 12
+            },
+            "6": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 72,
+              "expected_bins": 72
+            },
+            "24": {
+              "activations": 0,
+              "first_alert": null,
+              "lead_seconds": null,
+              "eligible_bins": 200,
+              "expected_bins": 288
+            }
+          },
+          "during_activations": 1,
+          "first_during_alert": "2020-07-15T17:50:00"
+        }
+      ],
+      "calibration_eligible_bins": 7465
+    }
+  },
+  "v0_16_diagnostics": [
+    {
+      "id": "E01",
+      "raw_samples": 1790,
+      "unknown_samples": 0,
+      "min_reservoir_bar": 8.248,
+      "methods": {
+        "distance": {
+          "scored_samples": 1790,
+          "above_threshold_samples": 0,
+          "maximum_ratio": 0.1396946622963481,
+          "longest_above_seconds": 0
+        },
+        "robust_max": {
+          "scored_samples": 1790,
+          "above_threshold_samples": 0,
+          "maximum_ratio": 0.07999999999999,
+          "longest_above_seconds": 0
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "raw_samples": 2179,
+      "unknown_samples": 42,
+      "min_reservoir_bar": 8.026,
+      "methods": {
+        "distance": {
+          "scored_samples": 2137,
+          "above_threshold_samples": 6,
+          "maximum_ratio": 17.12719837185672,
+          "longest_above_seconds": 0.0
+        },
+        "robust_max": {
+          "scored_samples": 2137,
+          "above_threshold_samples": 7,
+          "maximum_ratio": 5.400000000002799,
+          "longest_above_seconds": 0.0
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "raw_samples": 2179,
+      "unknown_samples": 50,
+      "min_reservoir_bar": 7.858,
+      "methods": {
+        "distance": {
+          "scored_samples": 2129,
+          "above_threshold_samples": 26,
+          "maximum_ratio": 4.135774558838101,
+          "longest_above_seconds": 10.0
+        },
+        "robust_max": {
+          "scored_samples": 2129,
+          "above_threshold_samples": 26,
+          "maximum_ratio": 2.059999999999984,
+          "longest_above_seconds": 10.0
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "raw_samples": 2179,
+      "unknown_samples": 92,
+      "min_reservoir_bar": 7.890000000000001,
+      "methods": {
+        "distance": {
+          "scored_samples": 2087,
+          "above_threshold_samples": 5,
+          "maximum_ratio": 2.108107114853791,
+          "longest_above_seconds": 0.0
+        },
+        "robust_max": {
+          "scored_samples": 2087,
+          "above_threshold_samples": 11,
+          "maximum_ratio": 1.810718358038772,
+          "longest_above_seconds": 10.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "episodeCoverage",
+  "position": {
+    "x": 840,
+    "y": 264,
+    "z": 0,
+    "height": 420,
+    "width": 420
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEpisode"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "FactEpisode.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEpisode"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "FactEpisode.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactEpisode"
+                    }
+                  },
+                  "Property": "coverage_fraction"
+                }
+              },
+              "queryRef": "FactEpisode.coverage_fraction",
+              "nativeQueryRef": "coverage_fraction"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

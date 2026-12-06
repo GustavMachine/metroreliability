@@ -1,0 +1,53 @@
+table FactCycle
+	lineageTag: 5de89d25-8ba0-4eab-b887-97c583a39795
+
+	column cycle_id
+		dataType: int64
+		lineageTag: 3f3d2d44-45a6-4826-847e-0f6e58ed118d
+		sourceColumn: cycle_id
+
+	column segment_id
+		dataType: int64
+		lineageTag: 5f1fb94a-3cfb-4775-8a62-e63561db2c01
+		sourceColumn: segment_id
+
+	column start
+		dataType: dateTime
+		lineageTag: f2b54610-5b71-4532-80b1-54524b1c5ff2
+		sourceColumn: start
+
+	column end
+		dataType: dateTime
+		lineageTag: 20c46064-cf01-4c2e-8f5c-cf3b2b058706
+		sourceColumn: end
+
+	column date_key
+		dataType: dateTime
+		lineageTag: 95dfadf2-29cf-47bc-ad03-e51b5f11426e
+		sourceColumn: date_key
+
+	column cycle_seconds
+		dataType: double
+		lineageTag: 7f62ffe9-c09d-4ab1-b7ce-8e16844e6a68
+		sourceColumn: cycle_seconds
+
+	column loaded_seconds
+		dataType: double
+		lineageTag: 22313fde-190c-482e-888d-962440ab2874
+		sourceColumn: loaded_seconds
+
+	column loaded_fraction
+		dataType: double
+		lineageTag: 25d29fbf-10c4-4c03-a8de-2d6c7095845e
+		sourceColumn: loaded_fraction
+
+	partition FactCycle = m
+		mode: import
+		source = ```
+				let
+				 Source = Csv.Document(File.Contents(ExportFolder & "/fact_cycle.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				 Typed = Table.TransformColumnTypes(Headers,{{"cycle_id",Int64.Type},{"segment_id",Int64.Type},{"start",type datetime},{"end",type datetime},{"date_key",type date},{"cycle_seconds",type number},{"loaded_seconds",type number},{"loaded_fraction",type number}},"en-US")
+				in Typed
+
+				```

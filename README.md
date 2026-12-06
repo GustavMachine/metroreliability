@@ -1,12 +1,12 @@
-# MetroReliability | Industrial asset monitoring
+# MetroReliability | Industrial condition monitoring
 
-**v0.16.0 — validated locally and published.** Historical railway air production unit replay, condition assessment and maintenance analytics.
+MetroReliability demonstrates condition monitoring and anomaly detection on historical railway air-production telemetry. It combines signal replay, operating-state estimates, anomaly review, and reproducible maintenance metrics.
 
-- [Study results](reports/validation-v0.16.0.md)
-- [Reproduce the local run](docs/reproduce.md)
-- [Acceptance gates](docs/acceptance.md)
-- [Public historical console](https://gustavmachine.github.io/metroreliability/)
+The evaluated methods produced **zero alerts before the four reported episodes**. Several methods flagged anomalies after reported starts. Advance-warning performance remains unvalidated.
 
-All 1,516,948 source observations reconciled through SQLite and BI. None of the evaluated policies produced an alert before a reported episode start. The physical rule and exploratory k-means method generated some alerts after reported starts, with higher unmatched alert rates than the statistical methods.
+- [Public replay console](https://gustavmachine.github.io/metroreliability/) opens with a small, verified excerpt of real MetroPT-3 telemetry.
+- [Validation report](reports/validation-v1.0.0.md) explains the missed lead windows and compares the frozen alternatives.
+- [Native Power BI project](bi/MetroReliability.pbip) provides a condition overview and editable semantic model.
+- [Reproduction guide](docs/reproduce.md) covers the original dataset, public replay, and Desktop refresh.
 
-Dataset attribution: Davari, N., Veloso, B., Ribeiro, R., & Gama, J. (2021). [MetroPT-3 Dataset](https://doi.org/10.24432/C5VW3R). UCI Machine Learning Repository, CC BY 4.0. The event register normalizes duplicate report IDs and preserves the conflicting maintenance date. Raw data and generated observation-level outputs are excluded from the release.
+Dataset attribution: Davari, N., Veloso, B., Ribeiro, R., & Gama, J. (2021). [MetroPT-3 Dataset](https://doi.org/10.24432/C5VW3R). UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The bundled excerpt selects six of 15 source channels. Full source data and generated observation-level exports stay local.

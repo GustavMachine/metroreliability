@@ -1,6 +1,6 @@
-# Reproduce the local study
+# Reproduce MetroReliability
 
-Run from the project root. The original CSV and PDF sit one directory above it. The following reference environment matches the v0.16.0 evidence. Existing CI uses the separate pins in `requirements.txt`.
+Run from the project root with Python 3.12. The original CSV and PDF sit one directory above it. The reference environment matches the archived study, while CI also tests the compatible versions in `requirements.txt`.
 
 ```sh
 python -m pip install pandas==3.0.1 numpy==2.3.5
@@ -8,20 +8,25 @@ python -m unittest discover -s tests -v
 python -m src.pipeline "../MetroPT3(AirCompressor).csv" --config config/metropt3-study.json --out data/integration
 python -m src.study data/integration
 python -m src.study_kmeans data/integration
+python -m src.retrospective data/integration --out data/integration/retrospective-reproduced.json
 ```
 
-Use Python 3.12. The integrated pipeline requires a new output directory. For repeat runs, choose another directory under `data/` and pass it to both study modules. The recorded hashes are in the [validation report](../reports/validation-v0.16.0.md).
+The pipeline requires a new output directory. For repeat runs, choose an unused directory under `data/` and use it consistently in the follow-up commands. Compare the alternative output against [the committed results](../reports/v1-retrospective.json). [Source audit and hashes](../reports/validation-v0.16.0.md)
 
-## Replay
+## Historical replay
 
-Open `dashboard/index.html` in a browser and import `historical.json`, `condition.json` and `walk_forward.json` from the run directory. The historical and condition plots show bounded excerpts. Alert lists and episode evaluations cover their full reported scopes.
+Open the [public console](https://gustavmachine.github.io/metroreliability/) or run `python -m http.server 8000 --directory dashboard` and open `http://localhost:8000`. HTTP serving enables automatic digest verification of the bundled replay. To reproduce the excerpt without overwriting the public asset:
 
-## BI
+```sh
+python -m src.export_dashboard data/integration/etl/asset.sqlite "2020-02-01 01:00:00" "2020-02-01 02:30:00" data/integration/replay-reproduced.json
+```
 
-The run writes importable facts under `data/integration/bi/`. See [BI model and reconciliation](F06.md) for the Power BI model definition, Excel template and verification records.
+The reference SHA-256 is `13010edd6d3c1e6c6c006027eec725a87c7e29ac534c07cb547813320043b80e`. The console also accepts `historical.json`, `condition.json`, and `walk_forward.json` from the configured run.
+
+## Native Power BI and Excel
+
+Copy `bi/MetroReliability.pbip` with its sibling `MetroReliability.Report` and `MetroReliability.SemanticModel` folders to a writable local location. Keep all three together. In the copied semantic model, edit `definition/expressions.tmdl` and set `ExportFolder` to the absolute path of the generated BI export directory. Open the copied PBIP in Power BI Desktop and use **Home → Refresh**. The project stores definitions and uses local CSV imports. [BI reconciliation](F06.md) · [Microsoft PBIP format](https://learn.microsoft.com/power-bi/developer/projects/projects-overview)
 
 ## Publication
 
-The v0.16.0 console is live on [GitHub Pages](https://gustavmachine.github.io/metroreliability/).
-
-The Pages workflow publishes `dashboard/` only. Set the repository's Pages source to GitHub Actions, run **Publish historical console**, and verify the resulting public URL. The console opens in an empty state and accepts local report files.
+The Pages workflow publishes the dashboard directory, whose only bundled data file is the 545-row reference replay. The full dataset and generated analyses stay local. CI acquires a fresh publisher archive only through an explicit manual dispatch with the reacquisition option enabled.

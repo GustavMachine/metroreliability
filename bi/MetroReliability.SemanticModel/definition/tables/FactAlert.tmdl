@@ -1,0 +1,43 @@
+table FactAlert
+	lineageTag: eda240df-e4fc-4f94-9f6c-9e47c6e2e95b
+
+	column alert_id
+		dataType: int64
+		lineageTag: 958e2d0a-80a8-4bb8-9cca-aade7479fa56
+		sourceColumn: alert_id
+
+	column segment
+		dataType: int64
+		lineageTag: ae8c24a4-16c5-44b5-a0dd-6dae3c3621b4
+		sourceColumn: segment
+
+	column date_key
+		dataType: dateTime
+		lineageTag: c4b4ff7c-df9f-484a-8e9b-9ea69b12351a
+		sourceColumn: date_key
+
+	column time_s
+		dataType: double
+		lineageTag: 66bb6f24-d87f-4f1e-94ac-89106e918697
+		sourceColumn: time_s
+
+	column onset_s
+		dataType: double
+		lineageTag: f8296da7-f88e-478c-ab4a-46bdb94b2ae3
+		sourceColumn: onset_s
+
+	column score
+		dataType: double
+		lineageTag: 33b2cd62-e7d5-4b9e-8a7a-0a606942c12d
+		sourceColumn: score
+
+	partition FactAlert = m
+		mode: import
+		source = ```
+				let
+				 Source = Csv.Document(File.Contents(ExportFolder & "/fact_alert.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				 Typed = Table.TransformColumnTypes(Headers,{{"alert_id",Int64.Type},{"segment",Int64.Type},{"date_key",type date},{"time_s",type number},{"onset_s",type number},{"score",type number}},"en-US")
+				in Typed
+
+				```

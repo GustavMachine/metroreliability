@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "samples",
+  "position": {
+    "x": 20,
+    "y": 22,
+    "z": 0,
+    "height": 100,
+    "width": 400
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Samples"
+                }
+              },
+              "queryRef": "DimDate.Samples",
+              "nativeQueryRef": "Samples"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

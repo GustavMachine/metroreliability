@@ -11,4 +11,15 @@
 | F06 | Verified locally | Power BI Desktop partition refresh and DAX reconciliation. Excel Desktop calculation and reconciliation. |
 | F07 | Published and verified | 48 automated tests, reference environment, source attribution and versioned results. [GitHub CI](https://github.com/GustavMachine/metroreliability/actions/runs/47617094977) passed with acquisition skipped. The [Pages deployment](https://github.com/GustavMachine/metroreliability/actions/runs/47617104296) succeeded and all public assets matched the commit. |
 
-See the [validation report](../reports/validation-v0.16.0.md) for results and limitations. Four reported episodes are insufficient for operational approval.
+## v1.0.0 release checks
+
+| Check | Evidence |
+|---|---|
+| Automatic public reference replay | 545 source-verified observations with browser digest verification. |
+| Investigation of missed lead windows | Original thresholds, excursion duration, score coverage and pressure limits examined for all four reports. |
+| Chronological alternatives | Fixed protocol in Git before scoring, with February training, March calibration and April-onward test. Both detectors missed all four pre-start windows. |
+| Project scope | Historical condition monitoring and anomaly detection. No validated advance-warning capability. |
+| Native Power BI | PBIP reopened from disk, refreshed five tables and reconciled 13 totals plus a date slice. |
+| Verification and release | Local suite and browser acceptance complete. The v1.0.0 tag follows the final public checks. |
+
+[Validation report](../reports/validation-v1.0.0.md) · [Frozen protocol](v1-protocol.md) · [Native Power BI verification](../reports/pbip-verification.json)

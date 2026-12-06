@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "pressureByDay",
+  "position": {
+    "x": 20,
+    "y": 264,
+    "z": 0,
+    "height": 420,
+    "width": 805
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "date_key"
+                }
+              },
+              "queryRef": "DimDate.date_key",
+              "nativeQueryRef": "date_key",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Mean Reservoir Pressure"
+                }
+              },
+              "queryRef": "DimDate.Mean Reservoir Pressure",
+              "nativeQueryRef": "Mean Reservoir Pressure"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Minimum Reservoir Pressure"
+                }
+              },
+              "queryRef": "DimDate.Minimum Reservoir Pressure",
+              "nativeQueryRef": "Minimum Reservoir Pressure"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

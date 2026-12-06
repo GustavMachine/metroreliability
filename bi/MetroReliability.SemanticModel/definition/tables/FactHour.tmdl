@@ -1,0 +1,58 @@
+table FactHour
+	lineageTag: 8d013b5a-23f5-4ebf-a064-ad6e41f87503
+
+	column hour_key
+		dataType: string
+		lineageTag: 47ec53ae-43f7-4ed8-b887-b0c39d007071
+		sourceColumn: hour_key
+
+	column date_key
+		dataType: dateTime
+		lineageTag: 69a487b9-94c4-42a8-ad76-2695e45b921c
+		sourceColumn: date_key
+
+	column samples
+		dataType: int64
+		lineageTag: 98f73dbe-8baa-4442-b68b-42aa32e38df8
+		sourceColumn: samples
+
+	column observed_intervals
+		dataType: int64
+		lineageTag: b26f2ce5-8063-4229-a3d6-44f199a54e26
+		sourceColumn: observed_intervals
+
+	column observed_seconds
+		dataType: double
+		lineageTag: dcfac7ff-dd9d-4474-9267-145181228337
+		sourceColumn: observed_seconds
+
+	column pressure_sum
+		dataType: double
+		lineageTag: 63f0d4c6-379c-4057-b7af-f6fdc0180c06
+		sourceColumn: pressure_sum
+
+	column pressure_min
+		dataType: double
+		lineageTag: 3eb73254-ef3b-4b32-a584-29eddd878030
+		sourceColumn: pressure_min
+
+	column current_sum
+		dataType: double
+		lineageTag: ec147e4c-e499-4b4c-adba-23587f5f5a1a
+		sourceColumn: current_sum
+
+	column oil_sum
+		dataType: double
+		lineageTag: b7e70ce9-4d18-46f9-b4e5-6ae0842b058f
+		sourceColumn: oil_sum
+
+	partition FactHour = m
+		mode: import
+		source = ```
+				let
+				 Source = Csv.Document(File.Contents(ExportFolder & "/fact_hour.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+				 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+				 Typed = Table.TransformColumnTypes(Headers,{{"hour_key",type text},{"date_key",type date},{"samples",Int64.Type},{"observed_intervals",Int64.Type},{"observed_seconds",type number},{"pressure_sum",type number},{"pressure_min",type number},{"current_sum",type number},{"oil_sum",type number}},"en-US")
+				in Typed
+
+				```

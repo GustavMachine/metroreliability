@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "cycles",
+  "position": {
+    "x": 20,
+    "y": 140,
+    "z": 0,
+    "height": 100,
+    "width": 400
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Complete Cycles"
+                }
+              },
+              "queryRef": "DimDate.Complete Cycles",
+              "nativeQueryRef": "Complete Cycles"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

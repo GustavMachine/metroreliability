@@ -1,0 +1,11 @@
+relationship FactHour_DimDate
+	fromColumn: FactHour.date_key
+	toColumn: DimDate.date_key
+
+relationship FactCycle_DimDate
+	fromColumn: FactCycle.date_key
+	toColumn: DimDate.date_key
+
+relationship FactAlert_DimDate
+	fromColumn: FactAlert.date_key
+	toColumn: DimDate.date_key

@@ -1,0 +1,53 @@
+{
+  "artifact": "bi/MetroReliability.pbip",
+  "native_report_title": "MetroReliability",
+  "verification": "Reopened a clean local project copy with ExportFolder set to the generated BI facts. Refreshed five import partitions in Power BI Desktop, then matched 13 totals and three filtered values to the reconciled references.",
+  "source_sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24",
+  "date_filter": "2020-04-06",
+  "totals": {
+    "[Samples]": 1516948,
+    "[Observed Hours]": 4206.276666666667,
+    "[Mean Pressure]": 8.985233443730442,
+    "[Min Pressure]": 0.7119999999999997,
+    "[Mean Motor Current]": 2.0501708034817274,
+    "[Mean Oil Temperature]": 62.644181738596245,
+    "[Complete Cycles]": 56,
+    "[Mean Cycle Seconds]": 1876.6607142857142,
+    "[Cycle Loaded Fraction]": 0.0552558210347026,
+    "[Alert Activations]": 8,
+    "[Detected Episodes]": null,
+    "[Reported Episodes]": 4,
+    "[Date Keys]": 212
+  },
+  "date": {
+    "[Samples]": 7045,
+    "[Observed Hours]": 19.389166666666668,
+    "[Alert Activations]": 1
+  },
+  "project_files": {
+    "bi/MetroReliability.pbip": "01e5633b1fa016049bea02d4156083435e82f008ceb94781e0bfce3661476653",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/page.json": "da928d4e3440485b471893e893151da97e93f62b71a05d3bd38781f4de737fd9",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/alerts/visual.json": "65f50f6c7866392b45a3407f9540a835ef85113bd591dd6b33e9a8a07d1a787d",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/cycles/visual.json": "096306e56f86a35da9fb7e62cc24cf96c8609dd586850e8753048c839c84f9f4",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/episodeCoverage/visual.json": "5e2c248d80e867bf771074b9503a5ff48f56b7c9bdf68ce35e0a60444a708cd4",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/hours/visual.json": "98375e994d6c86496fc78182e76efabd370e06186b4c1767e95b6e3b3b335e95",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/pressure/visual.json": "607492d413abaf658b8265694132225f8dbe9f8a8a135bee530912fab0b4f589",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/pressureByDay/visual.json": "52eaa2838f44338e6c7e78c9080861038a9f54d581532b98b6162c4ceb3b2bbb",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/samples/visual.json": "e19952fdb1dc84b49eef3ee2ff36a4e7005e5ca528d16c28acd02d96c3f04ce1",
+    "bi/MetroReliability.Report/definition/pages/conditionOverview/visuals/temperature/visual.json": "5f7c7a83da8b10d10f77546f6202318a456566b5de61c5e4380125ae9f90d810",
+    "bi/MetroReliability.Report/definition/pages/pages.json": "c9086b4b475bf94aaefad11defb0bd1d4e4d78261037b49835edc17dac0177d7",
+    "bi/MetroReliability.Report/definition/report.json": "a6bd9574c427f4ff933e9dfcb5169758d9a660e9b233d8e164f54b1115d1e56b",
+    "bi/MetroReliability.Report/definition/version.json": "0f9f217a60981bf882d7b1963977fc72cc051078df8512b46caa607aff2e5220",
+    "bi/MetroReliability.Report/definition.pbir": "a7ba155f77369f925757a423a226c43808dcec9febebaf3fa70224748029885a",
+    "bi/MetroReliability.SemanticModel/definition/database.tmdl": "231e3acd851d78f5dbd53bb1b3fc702398cba373308fdb03c0288172b9759d8e",
+    "bi/MetroReliability.SemanticModel/definition/expressions.tmdl": "1c489c47ac3d10bdecd9812eb7c1479f070352562b10c045b0eab435fca5d872",
+    "bi/MetroReliability.SemanticModel/definition/model.tmdl": "5cc2a9c90b128fe7d697949669a20df30747ff8c0f232dd0c0763622c92513e7",
+    "bi/MetroReliability.SemanticModel/definition/relationships.tmdl": "156acf241b956524d0d9c93c19a7b21843584ea93130f337022979d643d7139f",
+    "bi/MetroReliability.SemanticModel/definition/tables/DimDate.tmdl": "0fc290d99f65382fa1ed0bcc277c1fb5dfea7f1b6d569341e0e7edae1222f34c",
+    "bi/MetroReliability.SemanticModel/definition/tables/FactAlert.tmdl": "55fe789b865dbb5b0729b69fb4f12a79cbba727f19f75b4cd3906f86815e00a9",
+    "bi/MetroReliability.SemanticModel/definition/tables/FactCycle.tmdl": "507706add681f167a963db1b9cd0fa5b3ef70c97c8336f08cd08e8fa3c3b55fb",
+    "bi/MetroReliability.SemanticModel/definition/tables/FactEpisode.tmdl": "f8cd7ac738546649f9f6c7267306f0528e26553c5b989e7b6935daa9ceb2a72c",
+    "bi/MetroReliability.SemanticModel/definition/tables/FactHour.tmdl": "e98fc410a4be85ba0534e0373c79be843470b429db98608eedb739bb78342e81",
+    "bi/MetroReliability.SemanticModel/definition.pbism": "c6ac66b7d299865a5936942e3c39cfbbf936bf086b63c53123e4ab9d12f7f21e"
+  }
+}
