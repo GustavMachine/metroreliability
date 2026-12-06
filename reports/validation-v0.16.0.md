@@ -37,6 +37,6 @@ The walk-forward output contains all 24 combinations across four episodes, two s
 - Two complete ETL rebuilds into the same directory reproduced the manifest. SQLite `quick_check` returned `ok`. Both supplementary study reports reproduced their SHA-256 hashes. The BI hourly facts reconciled to 4,206.2767 observed hours.
 - Chromium checks covered keyboard interaction, mobile and desktop layout, invalid input, all three real JSON imports, playback and filtering. [Browser checks](browser-checks.txt)
 - Excel recalculated eight indicators. Power BI Desktop refreshed five partitions and reconciled 13 totals plus three date-filtered measures. [Excel evidence](excel-reconciliation.json) Â· [Power BI evidence](power-bi-reconciliation.json)
-- Repository-wide Ruff and Pyright checks report inherited findings. The two added study modules pass Ruff and Pyright. Public verification remains pending.
+- Repository-wide Ruff and Pyright checks report inherited findings. The two added study modules pass Ruff and Pyright. The [GitHub CI run](https://github.com/GustavMachine/metroreliability/actions/runs/47617094977) passed and skipped acquisition. The [Pages deployment](https://github.com/GustavMachine/metroreliability/actions/runs/47617104296) succeeded. The public console returned HTTP 200 and all four assets matched the deployed commit. [Public console](https://gustavmachine.github.io/metroreliability/)
 
 [Reproduction](../docs/reproduce.md) Â· [Acceptance gates](../docs/acceptance.md)

@@ -22,4 +22,6 @@ The run writes importable facts under `data/integration/bi/`. See [BI model and 
 
 ## Publication
 
+The v0.16.0 console is live on [GitHub Pages](https://gustavmachine.github.io/metroreliability/).
+
 The Pages workflow publishes `dashboard/` only. Set the repository's Pages source to GitHub Actions, run **Publish historical console**, and verify the resulting public URL. The console opens in an empty state and accepts local report files.
