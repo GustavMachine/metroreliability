@@ -1,0 +1,6 @@
+'use strict';
+(()=>{const $=id=>document.getElementById(id);let rows=[];
+function render(){const selected=$('episodeFilter').value;$('experimentRows').replaceChildren(...rows.filter(r=>!selected||r.episode===selected).map(r=>{const p=document.createElement('p');p.textContent=`${r.episode} | ${r.method} | q=${r.policy.quantile} | persistence ${r.policy.persistence_s}s | ${r.status} | coverage ${(r.coverage_fraction*100).toFixed(1)}% | lead ${r.lead_s??'—'}s | alerts ${r.alerts} | hypothetical costs: ${r.costs.map(c=>c.hypothetical_cost??'unknown').join(', ')||'—'}`;return p;}));}
+$('episodeFilter').onchange=render;
+$('experimentFile').onchange=async()=>{try{const p=JSON.parse(await $('experimentFile').files[0].text());if(p.status!=='CANDIDATE_EPISODE_EXPERIMENT'||!/^[a-f0-9]{64}$/i.test(p.source_sha256)||!Array.isArray(p.rows)||p.rows.length>1000||p.rows.some(r=>typeof r.episode!=='string'||!Number.isFinite(r.coverage_fraction)||!r.policy||!Array.isArray(r.costs)))throw Error('Invalid experiment');rows=p.rows;$('episodeFilter').replaceChildren(new Option('All episodes',''),...[...new Set(rows.map(r=>r.episode))].map(e=>new Option(e,e)));$('experimentStatus').textContent=`Candidate only | ${rows.length} comparisons | SHA-256 ${p.source_sha256}`;render();}catch(e){rows=[];$('experimentStatus').textContent='Import rejected: '+e.message;render();}};
+})();

@@ -1,0 +1,276 @@
+createOrReplace
+
+	table DimDate
+		lineageTag: d2e76d93-3c82-4dc2-b023-8b657cae1997
+
+		measure Samples = SUM(FactHour[samples])
+			formatString: #,0
+			lineageTag: 130168b3-0d82-44fe-bd57-6c3acaee471e
+
+		measure 'Observed Hours' = DIVIDE(SUM(FactHour[observed_seconds]),3600)
+			formatString: #,0.00
+			lineageTag: b367f68b-43f2-49d1-87f0-abb5b926e4f8
+
+		measure 'Mean Reservoir Pressure' = DIVIDE(SUM(FactHour[pressure_sum]),[Samples])
+			formatString: #,0.00
+			lineageTag: c74132c5-f998-40f7-b183-08e1e26a5448
+
+		measure 'Minimum Reservoir Pressure' = MIN(FactHour[pressure_min])
+			formatString: #,0.00
+			lineageTag: d1b1a91d-c410-4ec1-9a24-b82f638e8960
+
+		measure 'Mean Motor Current' = DIVIDE(SUM(FactHour[current_sum]),[Samples])
+			formatString: #,0.00
+			lineageTag: 6692934a-d8fd-41e0-9960-86eceaee74fb
+
+		measure 'Mean Oil Temperature' = DIVIDE(SUM(FactHour[oil_sum]),[Samples])
+			formatString: #,0.00
+			lineageTag: 8cd4314c-77b2-4ddd-8171-5bcc4b808016
+
+		measure 'Complete Cycles' = COUNTROWS(FactCycle)
+			formatString: #,0
+			lineageTag: aab4f439-b2c4-46e3-be20-ef21ddaa2f43
+
+		measure 'Mean Cycle Seconds' = AVERAGE(FactCycle[cycle_seconds])
+			formatString: #,0.00
+			lineageTag: 2d64cba5-2678-4a71-939e-5f540e640c24
+
+		measure 'Cycle Loaded Fraction' = DIVIDE(SUM(FactCycle[loaded_seconds]),SUM(FactCycle[cycle_seconds]))
+			formatString: 0.0%
+			lineageTag: e3a45e0b-b890-4913-82f6-6d5825e6157a
+
+		measure 'Alert Activations' = COUNTROWS(FactAlert)
+			formatString: #,0
+			lineageTag: 44e925e2-c2c5-4450-8fe3-a73f2d4a7f18
+
+		measure 'Detected Episodes' = CALCULATE(COUNTROWS(FactEpisode),FactEpisode[status]="detected")
+			formatString: #,0
+			lineageTag: e4fa63f4-b428-455e-8f23-7c250920e922
+
+		column date_key
+			dataType: dateTime
+			lineageTag: 9b02fe47-469c-4fcc-944e-ddfad8eb6e7a
+			sourceColumn: date_key
+
+		partition DimDate = m
+			mode: import
+			source = ```
+					let
+					 Source = Csv.Document(File.Contents(ExportFolder & "/dim_date.csv"),[Delimiter=",",Encoding=65001]),
+					 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+					 Typed = Table.TransformColumnTypes(Headers,{{"date_key",type date}},"en-US")
+					in Typed
+
+					```
+
+	table FactAlert
+		lineageTag: eda240df-e4fc-4f94-9f6c-9e47c6e2e95b
+
+		column alert_id
+			dataType: int64
+			lineageTag: 958e2d0a-80a8-4bb8-9cca-aade7479fa56
+			sourceColumn: alert_id
+
+		column segment
+			dataType: int64
+			lineageTag: ae8c24a4-16c5-44b5-a0dd-6dae3c3621b4
+			sourceColumn: segment
+
+		column date_key
+			dataType: dateTime
+			lineageTag: c4b4ff7c-df9f-484a-8e9b-9ea69b12351a
+			sourceColumn: date_key
+
+		column time_s
+			dataType: double
+			lineageTag: 66bb6f24-d87f-4f1e-94ac-89106e918697
+			sourceColumn: time_s
+
+		column onset_s
+			dataType: double
+			lineageTag: f8296da7-f88e-478c-ab4a-46bdb94b2ae3
+			sourceColumn: onset_s
+
+		column score
+			dataType: double
+			lineageTag: 33b2cd62-e7d5-4b9e-8a7a-0a606942c12d
+			sourceColumn: score
+
+		partition FactAlert = m
+			mode: import
+			source = ```
+					let
+					 Source = Csv.Document(File.Contents(ExportFolder & "/fact_alert.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+					 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+					 Typed = Table.TransformColumnTypes(Headers,{{"alert_id",Int64.Type},{"segment",Int64.Type},{"date_key",type date},{"time_s",type number},{"onset_s",type number},{"score",type number}},"en-US")
+					in Typed
+
+					```
+
+	table FactCycle
+		lineageTag: 5de89d25-8ba0-4eab-b887-97c583a39795
+
+		column cycle_id
+			dataType: int64
+			lineageTag: 3f3d2d44-45a6-4826-847e-0f6e58ed118d
+			sourceColumn: cycle_id
+
+		column segment_id
+			dataType: int64
+			lineageTag: 5f1fb94a-3cfb-4775-8a62-e63561db2c01
+			sourceColumn: segment_id
+
+		column start
+			dataType: dateTime
+			lineageTag: f2b54610-5b71-4532-80b1-54524b1c5ff2
+			sourceColumn: start
+
+		column end
+			dataType: dateTime
+			lineageTag: 20c46064-cf01-4c2e-8f5c-cf3b2b058706
+			sourceColumn: end
+
+		column date_key
+			dataType: dateTime
+			lineageTag: 95dfadf2-29cf-47bc-ad03-e51b5f11426e
+			sourceColumn: date_key
+
+		column cycle_seconds
+			dataType: double
+			lineageTag: 7f62ffe9-c09d-4ab1-b7ce-8e16844e6a68
+			sourceColumn: cycle_seconds
+
+		column loaded_seconds
+			dataType: double
+			lineageTag: 22313fde-190c-482e-888d-962440ab2874
+			sourceColumn: loaded_seconds
+
+		column loaded_fraction
+			dataType: double
+			lineageTag: 25d29fbf-10c4-4c03-a8de-2d6c7095845e
+			sourceColumn: loaded_fraction
+
+		partition FactCycle = m
+			mode: import
+			source = ```
+					let
+					 Source = Csv.Document(File.Contents(ExportFolder & "/fact_cycle.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+					 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+					 Typed = Table.TransformColumnTypes(Headers,{{"cycle_id",Int64.Type},{"segment_id",Int64.Type},{"start",type datetime},{"end",type datetime},{"date_key",type date},{"cycle_seconds",type number},{"loaded_seconds",type number},{"loaded_fraction",type number}},"en-US")
+					in Typed
+
+					```
+
+	table FactEpisode
+		lineageTag: 4ad2d6f1-14f8-4109-a093-600da5c4fbe8
+
+		column id
+			dataType: string
+			lineageTag: 3342f094-49de-45a9-a746-61062c0081ee
+			sourceColumn: id
+
+		column first_alert_s
+			dataType: double
+			lineageTag: ef98ac87-637c-459f-8793-bc23b1ae03e2
+			sourceColumn: first_alert_s
+
+		column lead_s
+			dataType: double
+			lineageTag: fe91902d-c74b-468f-84d4-21c754d7f676
+			sourceColumn: lead_s
+
+		column coverage_fraction
+			dataType: double
+			lineageTag: c6d4c279-cd14-4d87-8977-9ea3580987ae
+			sourceColumn: coverage_fraction
+
+		column status
+			dataType: string
+			lineageTag: 4946ba11-e278-4a47-a841-c0dfcc97f92f
+			sourceColumn: status
+
+		partition FactEpisode = m
+			mode: import
+			source = ```
+					let
+					 Source = Csv.Document(File.Contents(ExportFolder & "/fact_episode.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+					 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+					 Typed = Table.TransformColumnTypes(Headers,{{"id",type text},{"first_alert_s",type number},{"lead_s",type number},{"coverage_fraction",type number},{"status",type text}},"en-US")
+					in Typed
+
+					```
+
+	table FactHour
+		lineageTag: 8d013b5a-23f5-4ebf-a064-ad6e41f87503
+
+		column hour_key
+			dataType: string
+			lineageTag: 47ec53ae-43f7-4ed8-b887-b0c39d007071
+			sourceColumn: hour_key
+
+		column date_key
+			dataType: dateTime
+			lineageTag: 69a487b9-94c4-42a8-ad76-2695e45b921c
+			sourceColumn: date_key
+
+		column samples
+			dataType: int64
+			lineageTag: 98f73dbe-8baa-4442-b68b-42aa32e38df8
+			sourceColumn: samples
+
+		column observed_intervals
+			dataType: int64
+			lineageTag: b26f2ce5-8063-4229-a3d6-44f199a54e26
+			sourceColumn: observed_intervals
+
+		column observed_seconds
+			dataType: double
+			lineageTag: dcfac7ff-dd9d-4474-9267-145181228337
+			sourceColumn: observed_seconds
+
+		column pressure_sum
+			dataType: double
+			lineageTag: 63f0d4c6-379c-4057-b7af-f6fdc0180c06
+			sourceColumn: pressure_sum
+
+		column pressure_min
+			dataType: double
+			lineageTag: 3eb73254-ef3b-4b32-a584-29eddd878030
+			sourceColumn: pressure_min
+
+		column current_sum
+			dataType: double
+			lineageTag: ec147e4c-e499-4b4c-adba-23587f5f5a1a
+			sourceColumn: current_sum
+
+		column oil_sum
+			dataType: double
+			lineageTag: b7e70ce9-4d18-46f9-b4e5-6ae0842b058f
+			sourceColumn: oil_sum
+
+		partition FactHour = m
+			mode: import
+			source = ```
+					let
+					 Source = Csv.Document(File.Contents(ExportFolder & "/fact_hour.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+					 Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+					 Typed = Table.TransformColumnTypes(Headers,{{"hour_key",type text},{"date_key",type date},{"samples",Int64.Type},{"observed_intervals",Int64.Type},{"observed_seconds",type number},{"pressure_sum",type number},{"pressure_min",type number},{"current_sum",type number},{"oil_sum",type number}},"en-US")
+					in Typed
+
+					```
+
+	relationship FactHour_DimDate
+		fromColumn: FactHour.date_key
+		toColumn: DimDate.date_key
+
+	relationship FactCycle_DimDate
+		fromColumn: FactCycle.date_key
+		toColumn: DimDate.date_key
+
+	relationship FactAlert_DimDate
+		fromColumn: FactAlert.date_key
+		toColumn: DimDate.date_key
+
+	/// Path to the generated MetroReliability BI exports
+	expression ExportFolder = "C:\MetroReliability\data\integration\bi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+		lineageTag: 65262340-664e-4293-b10e-ab726c904606

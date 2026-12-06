@@ -1,0 +1,26 @@
+{
+  "off_max": 1.0,
+  "load_min": 5.5,
+  "loaded_comp": 0,
+  "features": ["reservoirs", "tp2_tp3_bar", "reservoir_rate_bar_s", "oil_temperature", "motor_current"],
+  "train_end": "2020-03-01",
+  "calibration_end": "2020-04-01",
+  "quantile": 0.995,
+  "lead_s": 21600,
+  "persistence_s": 30,
+  "max_gap_s": 13,
+  "min_calibration_samples": 30,
+  "walk_forward": {
+    "calibration_s": 1209600,
+    "min_samples": 30,
+    "policies": [
+      {"quantile": 0.99, "persistence_s": 30},
+      {"quantile": 0.995, "persistence_s": 30},
+      {"quantile": 0.995, "persistence_s": 60}
+    ],
+    "cost_scenarios": [
+      {"inspection_cost": 1, "missed_event_cost": 10},
+      {"inspection_cost": 1, "missed_event_cost": 100}
+    ]
+  }
+}

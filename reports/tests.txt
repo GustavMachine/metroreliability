@@ -1,0 +1,53 @@
+test_import (test_acquire.AcquisitionTest.test_import) ... ok
+test_wrong_archive (test_acquire.AcquisitionTest.test_wrong_archive) ... ok
+test_fixture (test_audit.AuditTest.test_fixture) ... ok
+test_schema (test_audit.AuditTest.test_schema) ... ok
+test_duration (test_calibration.CalibrationTests.test_duration) ... ok
+test_gap (test_calibration.CalibrationTests.test_gap) ... ok
+test_missing_calibration (test_calibration.CalibrationTests.test_missing_calibration) ... ok
+test_state_thresholds (test_calibration.CalibrationTests.test_state_thresholds) ... ok
+test_alert_gap (test_cycles.TestCycles.test_alert_gap) ... ok
+test_alert_reset (test_cycles.TestCycles.test_alert_reset) ... ok
+test_cycle (test_cycles.TestCycles.test_cycle) ... ok
+test_gap (test_cycles.TestCycles.test_gap) ... ok
+test_invalid (test_cycles.TestCycles.test_invalid) ... ok
+test_persistence (test_cycles.TestCycles.test_persistence) ... ok
+test_unknown (test_cycles.TestCycles.test_unknown) ... ok
+test_early (test_evaluate.EvaluationTests.test_early) ... ok
+test_gap (test_evaluate.EvaluationTests.test_gap) ... ok
+test_late (test_evaluate.EvaluationTests.test_late) ... ok
+test_miss (test_evaluate.EvaluationTests.test_miss) ... ok
+test_no_exposure (test_evaluate.EvaluationTests.test_no_exposure) ... ok
+test_overlap (test_evaluate.EvaluationTests.test_overlap) ... ok
+test_unmatched (test_evaluate.EvaluationTests.test_unmatched) ... ok
+test_empty_policies (test_experiment.ExperimentTests.test_empty_policies) ... ok
+test_export (test_experiment.ExperimentTests.test_export) ... ok
+test_reconciliation (test_export_bi.TestBI.test_reconciliation) ... ok
+test_bounded_and_null (test_export_condition.ConditionTest.test_bounded_and_null) ... ok
+test_export_and_limit (test_export_dashboard.ExportTests.test_export_and_limit) ... ok
+test_invalid_window (test_export_dashboard.ExportTests.test_invalid_window) ... ok
+test_empty (test_export_maintenance.MaintenanceExport.test_empty) ... ok
+test_rows (test_export_maintenance.MaintenanceExport.test_rows) ... ok
+test_anomaly (test_monitor.TestMonitor.test_anomaly) ... ok
+test_constant (test_monitor.TestMonitor.test_constant) ... ok
+test_future_rejected (test_monitor.TestMonitor.test_future_rejected) ... ok
+test_past_rejected (test_monitor.TestMonitor.test_past_rejected) ... ok
+test_split (test_monitor.TestMonitor.test_split) ... ok
+test_unknown (test_monitor.TestMonitor.test_unknown) ... ok
+test_bad_schema (test_pipeline.Integration.test_bad_schema) ... ok
+test_configured_pipeline (test_pipeline.Integration.test_configured_pipeline) ... ok
+test_unconfigured_pipeline (test_pipeline.Integration.test_unconfigured_pipeline) ... ok
+test_database (test_prepare.TestPrepare.test_database) ... ok
+test_duplicate (test_prepare.TestPrepare.test_duplicate) ... ok
+test_explicit_gap_limit_accepts_jitter (test_prepare.TestPrepare.test_explicit_gap_limit_accepts_jitter) ... ok
+test_gap (test_prepare.TestPrepare.test_gap) ... ok
+test_quarantine (test_prepare.TestPrepare.test_quarantine) ... ok
+test_cost_unknown (test_validation.ValidationTests.test_cost_unknown) ... ok
+test_missing (test_validation.ValidationTests.test_missing) ... ok
+test_overlap (test_validation.ValidationTests.test_overlap) ... ok
+test_split (test_validation.ValidationTests.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.511s
+
+OK

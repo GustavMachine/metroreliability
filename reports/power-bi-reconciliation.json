@@ -1,0 +1,76 @@
+{
+  "source_sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24",
+  "source": "Power BI Desktop, five imported Power Query partitions",
+  "totals": {
+    "Samples": {
+      "dax": 1516948,
+      "reference": 1516948
+    },
+    "Observed Hours": {
+      "dax": 4206.276666666667,
+      "reference": 4206.276666666667
+    },
+    "Mean Reservoir Pressure": {
+      "dax": 8.985233443730442,
+      "reference": 8.985233443730438
+    },
+    "Minimum Reservoir Pressure": {
+      "dax": 0.7119999999999997,
+      "reference": 0.7119999999999997
+    },
+    "Mean Motor Current": {
+      "dax": 2.0501708034817274,
+      "reference": 2.050170803481728
+    },
+    "Mean Oil Temperature": {
+      "dax": 62.644181738596245,
+      "reference": 62.64418173859618
+    },
+    "Date Keys": {
+      "dax": 212,
+      "reference": 212
+    },
+    "Complete Cycles": {
+      "dax": 56,
+      "reference": 56
+    },
+    "Mean Cycle Seconds": {
+      "dax": 1876.6607142857142,
+      "reference": 1876.6607142857142
+    },
+    "Cycle Loaded Fraction": {
+      "dax": 0.0552558210347026,
+      "reference": 0.0552558210347026
+    },
+    "Alert Activations": {
+      "dax": 8,
+      "reference": 8
+    },
+    "Reported Episodes": {
+      "dax": 4,
+      "reference": 4
+    },
+    "Detected Episodes": {
+      "dax": null,
+      "reference": 0
+    }
+  },
+  "date_slice": {
+    "date": "2020-04-06",
+    "checks": {
+      "Samples": {
+        "dax": 7045,
+        "reference": 7045
+      },
+      "Observed Hours": {
+        "dax": 19.389166666666668,
+        "reference": 19.389166666666668
+      },
+      "Alert Activations": {
+        "dax": 1,
+        "reference": 1
+      }
+    }
+  },
+  "notes": "DAX COUNTROWS returns BLANK for an empty filtered table. Reference counts zero detected episodes."
+}

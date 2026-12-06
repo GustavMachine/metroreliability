@@ -1,0 +1,2 @@
+390px: keyboard, invalid input, three imports, playback, filters and layout passed
+1280px: keyboard, invalid input, three imports, playback, filters and layout passed

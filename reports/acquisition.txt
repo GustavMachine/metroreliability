@@ -1,0 +1,1 @@
+F00 v0.2.0: official archive and archive-beta host DNS resolution failed in execution environment. No original bytes acquired. GitHub repository search returned 422 (missing or inaccessible); connector lacks repository creation. Remote workflow not executed.

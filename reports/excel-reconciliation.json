@@ -1,0 +1,38 @@
+{
+  "source_sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24",
+  "engine": "Microsoft Excel 16.0",
+  "checks": {
+    "Samples": {
+      "excel": 1516948.0,
+      "reference": 1516948
+    },
+    "Observed hours": {
+      "excel": 4206.276666666667,
+      "reference": 4206.276666666667
+    },
+    "Mean pressure": {
+      "excel": 8.985233443730456,
+      "reference": 8.985233443730438
+    },
+    "Mean current": {
+      "excel": 2.05017080348173,
+      "reference": 2.050170803481728
+    },
+    "Mean oil temperature": {
+      "excel": 62.64418173859612,
+      "reference": 62.64418173859618
+    },
+    "Complete cycles": {
+      "excel": 56.0,
+      "reference": 56
+    },
+    "Loaded fraction": {
+      "excel": 0.0552558210347026,
+      "reference": 0.0552558210347026
+    },
+    "Alert activations": {
+      "excel": 8.0,
+      "reference": 8
+    }
+  }
+}

@@ -1,0 +1,51 @@
+name: F00 audit
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      reacquire:
+        description: Download and audit the original dataset after a local integrity failure
+        type: boolean
+        default: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+  original-data:
+    if: github.event_name == 'workflow_dispatch' && inputs.reacquire
+    needs: test
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python src/acquire.py
+      - run: python src/audit.py data/raw/metropt3.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f00-audit
+          path: |
+            reports/audit.json
+            data/raw/provenance.json
+            data/raw/documentation_*.pdf
+      - run: python -m src.pipeline data/raw/metropt3.csv --out data/integration
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-integration
+          path: |
+            data/integration/audit.json
+            data/integration/run.json
+            data/integration/etl/manifest.json
+            data/integration/bi/
+            data/integration/historical.json

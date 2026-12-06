@@ -1,0 +1,229 @@
+{
+  "sha256": "db30ccb4ea402e3c8bf2c99db06e288d4f2a772f6928f9dbe26a920d69793e24",
+  "rows": 1516948,
+  "expected_rows": 1516948,
+  "columns": [
+    "unnamed_0",
+    "timestamp",
+    "tp2",
+    "tp3",
+    "h1",
+    "dv_pressure",
+    "reservoirs",
+    "oil_temperature",
+    "motor_current",
+    "comp",
+    "dv_eletric",
+    "towers",
+    "mpg",
+    "lps",
+    "pressure_switch",
+    "oil_level",
+    "caudal_impulses"
+  ],
+  "missing_columns": [],
+  "nulls": {
+    "unnamed_0": 0,
+    "timestamp": 0,
+    "tp2": 0,
+    "tp3": 0,
+    "h1": 0,
+    "dv_pressure": 0,
+    "reservoirs": 0,
+    "oil_temperature": 0,
+    "motor_current": 0,
+    "comp": 0,
+    "dv_eletric": 0,
+    "towers": 0,
+    "mpg": 0,
+    "lps": 0,
+    "pressure_switch": 0,
+    "oil_level": 0,
+    "caudal_impulses": 0
+  },
+  "duplicate_rows": 0,
+  "start": "2020-02-01 00:00:00",
+  "end": "2020-09-01 03:59:50",
+  "invalid_timestamps": 0,
+  "duplicate_timestamps": 0,
+  "backward_steps": 0,
+  "interval_counts_seconds": {
+    "10.0": 1337521,
+    "9.0": 128277,
+    "12.0": 38321,
+    "13.0": 7988,
+    "11.0": 4471,
+    "21.0": 10,
+    "19.0": 5,
+    "22.0": 4,
+    "20.0": 3,
+    "17.0": 3,
+    "23.0": 3,
+    "14.0": 3,
+    "308.0": 3,
+    "307.0": 2,
+    "502.0": 2,
+    "262.0": 2,
+    "976.0": 2,
+    "395.0": 2,
+    "110.0": 2,
+    "161.0": 2
+  },
+  "modal_positive_interval_s": 10.0,
+  "gaps_gt_2x_mode": 351,
+  "signals": {
+    "tp2": {
+      "invalid_or_nonfinite": 0,
+      "min": -0.032,
+      "max": 10.676,
+      "distinct": 5257,
+      "unchanged_adjacent": 713655
+    },
+    "tp3": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.7300000000000004,
+      "max": 10.302,
+      "distinct": 3683,
+      "unchanged_adjacent": 56239
+    },
+    "h1": {
+      "invalid_or_nonfinite": 0,
+      "min": -0.0360000000000013,
+      "max": 10.288,
+      "distinct": 2665,
+      "unchanged_adjacent": 144510
+    },
+    "dv_pressure": {
+      "invalid_or_nonfinite": 0,
+      "min": -0.032,
+      "max": 9.844,
+      "distinct": 2257,
+      "unchanged_adjacent": 905279
+    },
+    "reservoirs": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.7119999999999997,
+      "max": 10.3,
+      "distinct": 3682,
+      "unchanged_adjacent": 56064
+    },
+    "oil_temperature": {
+      "invalid_or_nonfinite": 0,
+      "min": 15.400000000000006,
+      "max": 89.05000000000001,
+      "distinct": 2462,
+      "unchanged_adjacent": 181723
+    },
+    "motor_current": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0199999999999995,
+      "max": 9.295,
+      "distinct": 1809,
+      "unchanged_adjacent": 581500
+    },
+    "comp": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1483101,
+      "nonbinary": 0
+    },
+    "dv_eletric": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1485499,
+      "nonbinary": 0
+    },
+    "towers": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1452367,
+      "nonbinary": 0
+    },
+    "mpg": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1485935,
+      "nonbinary": 0
+    },
+    "lps": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1516693,
+      "nonbinary": 0
+    },
+    "pressure_switch": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1493319,
+      "nonbinary": 0
+    },
+    "oil_level": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1501611,
+      "nonbinary": 0
+    },
+    "caudal_impulses": {
+      "invalid_or_nonfinite": 0,
+      "min": 0.0,
+      "max": 1.0,
+      "distinct": 2,
+      "unchanged_adjacent": 1501655,
+      "nonbinary": 0
+    }
+  },
+  "index_steps": {
+    "unnamed_0": {
+      "10.0": 1516947
+    }
+  },
+  "events": [
+    {
+      "id": "E01",
+      "rows": 8657,
+      "first": "2020-04-18 00:00:01",
+      "last": "2020-04-18 23:58:56",
+      "source_note": "day_precision",
+      "coverage_fraction_nominal": 1.0
+    },
+    {
+      "id": "E02",
+      "rows": 2360,
+      "first": "2020-05-29 23:30:08",
+      "last": "2020-05-30 05:59:54",
+      "source_note": "source_date_conflict",
+      "coverage_fraction_nominal": 1.0
+    },
+    {
+      "id": "E03",
+      "rows": 17315,
+      "first": "2020-06-05 10:00:04",
+      "last": "2020-06-07 14:19:39",
+      "source_note": "unverified_timezone",
+      "coverage_fraction_nominal": 0.9160890958150363
+    },
+    {
+      "id": "E04",
+      "rows": 1622,
+      "first": "2020-07-15 14:30:00",
+      "last": "2020-07-15 19:00:00",
+      "source_note": "unverified_timezone",
+      "coverage_fraction_nominal": 1.0
+    }
+  ],
+  "status": "STRUCTURAL_CHECKS_PASS_REVIEW_REQUIRED"
+}
