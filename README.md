@@ -1,5 +1,7 @@
 # MetroReliability | Industrial condition monitoring
 
+**v1.0.0**
+
 MetroReliability demonstrates condition monitoring and anomaly detection on historical railway air-production telemetry. It combines signal replay, operating-state estimates, anomaly review, and reproducible maintenance metrics.
 
 The evaluated methods produced **zero alerts before the four reported episodes**. Several methods flagged anomalies after reported starts. Advance-warning performance remains unvalidated.

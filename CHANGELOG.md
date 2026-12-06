@@ -73,3 +73,10 @@
 - Validated the supplied MetroPT-3 export and completed the original-data audit, ETL and historical evaluation.
 - Preserved routine timestamp jitter within the explicit gap limit and verified chronological statistical, pressure-rule and exploratory k-means comparisons.
 - Verified historical replay on mobile and desktop and reconciled Excel and Power BI Desktop measures.
+
+## v1.0.0
+- Automatically load an integrity-checked 545-observation MetroPT-3 reference replay.
+- Investigate the four missed lead windows and publish both frozen, chronological alternative results.
+- Position MetroReliability as a condition-monitoring and anomaly-detection platform. No evaluated method provided validated advance warning.
+- Save and reopen the native Power BI project, refresh its five imports and reconcile report measures.
+- Verify public replay on mobile and desktop and pass all 53 automated tests.

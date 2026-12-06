@@ -1,3 +1,9 @@
+Local HTTP replay
+390px: automatic replay, playback, keyboard seek, imports, filters and layout passed
+1280px: automatic replay, playback, keyboard seek, imports, filters and layout passed
+Integrity rejection and manual fallback passed
+
+Public HTTPS replay
 390px: automatic replay, playback, keyboard seek, imports, filters and layout passed
 1280px: automatic replay, playback, keyboard seek, imports, filters and layout passed
 Integrity rejection and manual fallback passed

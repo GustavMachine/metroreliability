@@ -34,6 +34,8 @@ Neither method alerted during E01 or E02. Both scored all 72 positions in every 
 
 - The [native Power BI project](../bi/MetroReliability.pbip) reopened in Power BI Desktop from a clean, parameterized copy. Five import partitions refreshed, and 13 totals plus three date-filtered measures matched the reconciled references. [PBIP evidence](pbip-verification.json)
 - CSV and PDF hashes remained stable. The full source and observation-level analysis stay local. [Source and ETL evidence](validation-v0.16.0.md)
-- Browser checks at 390 and 1280 px covered automatic replay, playback, seeking, data imports, and rejection of altered reference bytes. [Browser checks](browser-checks-v1.txt)
+- Local and public browser checks at 390 and 1280 px covered automatic replay, playback, seeking, data imports, and rejection of altered reference bytes. [Browser checks](browser-checks-v1.txt)
+
+- All 53 automated tests passed locally and in CI. The Pages deployment served five byte-matched files, and the public repository matched the verified README, validation report and PBIP at the deployment commit. [CI run](https://github.com/GustavMachine/metroreliability/actions/runs/47618209802) · [Pages deployment](https://github.com/GustavMachine/metroreliability/actions/runs/47618361357)
 
 [Reproduction](../docs/reproduce.md) · [Acceptance gates](../docs/acceptance.md)

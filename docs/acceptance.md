@@ -20,6 +20,6 @@
 | Chronological alternatives | Fixed protocol in Git before scoring, with February training, March calibration and April-onward test. Both detectors missed all four pre-start windows. |
 | Project scope | Historical condition monitoring and anomaly detection. No validated advance-warning capability. |
 | Native Power BI | PBIP reopened from disk, refreshed five tables and reconciled 13 totals plus a date slice. |
-| Verification and release | Local suite and browser acceptance complete. The v1.0.0 tag follows the final public checks. |
+| Verification and release | 53 tests pass locally and in [GitHub CI](https://github.com/GustavMachine/metroreliability/actions/runs/47618209802). The [Pages deployment](https://github.com/GustavMachine/metroreliability/actions/runs/47618361357) and [live browser checks](https://gustavmachine.github.io/metroreliability/) passed. |
 
 [Validation report](../reports/validation-v1.0.0.md) · [Frozen protocol](v1-protocol.md) · [Native Power BI verification](../reports/pbip-verification.json)
