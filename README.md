@@ -1,4 +1,22 @@
-# MetroReliability | Industrial condition monitoring
+# Monitoreo de equipos y mantenimiento industrial
+
+Este proyecto explora cómo utilizar señales históricas de equipos ferroviarios para reconocer comportamientos anómalos y apoyar la revisión de mantenimiento. Preparé una consola de reproducción de señales y reportes de condición.
+
+**[Ver demostración interactiva](https://gustavmachine.github.io/metroreliability/)** · [English / original technical documentation](README.en.md)
+
+## Resultados y alcance
+
+Ningún método anticipó los cuatro episodios reportados. Algunos detectaron anomalías después de su inicio. La capacidad de alerta temprana todavía no está validada.
+
+## Herramientas utilizadas
+
+Análisis de señales, detección de anomalías, Power BI.
+
+## Documentación técnica
+
+A continuación se conserva la documentación original, con sus instrucciones, resultados y limitaciones.
+
+## MetroReliability | Industrial condition monitoring
 
 **v1.0.0**
 
